@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+          <link rel="stylesheet" href="estilosBonitos.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulario académico para solicitar un turno de atención en el Subcentro de Salud El Salto.">
+    <title>Solicitud de turno | Subcentro El Salto</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Subcentro de Salud El Salto</h1>
+        <p>Formulario de solicitud de turno de atención</p>
+    </header>
+
+    <nav aria-label="Navegación principal">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="formulariosDeIngreso.html" aria-current="page">Solicitar turno</a></li>
+        </ul>
+    </nav>
+<main class="contenido">
+
+        <section>
+            <h2>Solicitar un turno</h2>
+            <p>
+                Complete los siguientes datos para realizar una solicitud.
+                Los campos señalados como obligatorios deben llenarse.
+            </p>
+
+            <form action="#" method="post" class="formulario">
+
+                <fieldset>
+                    <legend>Datos personales</legend>
+
+                    <p>
+                        <label for="nombres">Nombres y apellidos:</label>
+                        <input
+                            type="text"
+                            id="nombres"
+                            name="nombres"
+                            autocomplete="name"
+                            minlength="3"
+                            maxlength="80"
+                            required
+                            title="Escriba sus nombres y apellidos, entre 3 y 80 caracteres.">
+                    </p>
+
+                    <p>
+                        <label for="cedula">Número de cédula:</label>
+                        <input
+                            type="text"
+                            id="cedula"
+                            name="cedula"
+                            inputmode="numeric"
+                            autocomplete="off"
+                            pattern="[0-9]{10}"
+                            minlength="10"
+                            maxlength="10"
+                            required
+                            title="La cédula debe tener exactamente 10 números, sin espacios ni guiones.">
+                    </p>
+
+                    <p>
+                        <label for="celular">Número de celular:</label>
+                        <input
+                            type="tel"
+                            id="celular"
+                            name="celular"
+                            inputmode="numeric"
+                            autocomplete="tel"
+                            pattern="09[0-9]{8}"
+                            minlength="10"
+                            maxlength="10"
+                            required
+                            title="Escriba un celular ecuatoriano de 10 dígitos que comience con 09.">
+                    </p>
+
+                    <p>
+                        <label for="correo">Correo electrónico (opcional):</label>
+                        <input
+                            type="email"
+                            id="correo"
+                            name="correo"
+                            autocomplete="email"
+                            maxlength="100"
+                            title="Escriba un correo válido, por ejemplo: usuario@correo.com.">
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Información del turno</legend>
+
+                    <p>
+                        <label for="fecha">Fecha solicitada:</label>
+                        <input
+                            type="date"
+                            id="fecha"
+                            name="fecha"
+                            required
+                            title="Seleccione la fecha en la que desea recibir atención.">
+                    </p>
+
+                    <p>Horario de preferencia:</p>
+
+                    <input
+                        type="radio"
+                        id="manana"
+                        name="horario"
+                        value="mañana"
+                        required>
+                    <label for="manana">Mañana</label>
+
+                    <input
+                        type="radio"
+                        id="tarde"
+                        name="horario"
+                        value="tarde">
+                    <label for="tarde">Tarde</label>
+
+                    <p>
+                        <label for="servicio">Tipo de atención solicitada:</label>
+                        <select id="servicio" name="servicio" required>
+                            <option value="">Seleccione una opción</option>
+                            <option value="medicina-general">Medicina general</option>
+                            <option value="control">Control de salud</option>
+                            <option value="informacion">Información sobre servicios</option>
+                            <option value="otro">Otro motivo de atención</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="acompanantes">
+                            Número de acompañantes (de 0 a 2):
+                        </label>
+                        <input
+                            type="number"
+                            id="acompanantes"
+                            name="acompanantes"
+                            min="0"
+                            max="2"
+                            value="0"
+                            title="Indique cuántas personas lo acompañarán. Puede elegir entre 0 y 2.">
+                    </p>
+
+                    <p>
+                        <label for="observaciones">
+                            Observaciones adicionales (opcional):
+                        </label>
+                        <textarea
+                            id="observaciones"
+                            name="observaciones"
+                            rows="4"
+                            minlength="5"
+                            maxlength="300"
+                            title="Escriba una indicación breve de entre 5 y 300 caracteres."></textarea>
+                    </p>
+                </fieldset>
+
+                <section>
+                    <h2>Autorización para el uso de datos personales</h2>
+
+                    <p>
+                        La información proporcionada se utilizaría únicamente
+                        para gestionar esta solicitud y contactar a la persona.
+                    </p>
+
+                    <input
+                        type="checkbox"
+                        id="consentimiento"
+                        name="consentimiento"
+                        value="acepto"
+                        required
+                        title="Debe aceptar el uso de sus datos para continuar.">
+
+                    <label for="consentimiento">
+                        Autorizo el uso de mis datos personales para gestionar
+                        esta solicitud, de acuerdo con la Ley Orgánica de
+                        Protección de Datos Personales del Ecuador.
+                    </label>
+                </section>
+
+                <p>
+                    <button type="submit">Enviar solicitud</button>
+                    <button type="reset">Limpiar formulario</button>
+                </p>
+
+            </form>
+        </section>
+
+        <aside>
+            <h2>¿Necesita ayuda?</h2>
+            <p>
+                Si tiene dificultades para completar el formulario,
+                puede consultar la información de contacto disponible
+                en la página principal.
+            </p>
+            <p><a href="index.html">Regresar al inicio</a></p>
+        </aside>
+
+    </main>
+    
+
+    <footer>
+       <p>
+        by jilpson acosta molina
+       </p>
+    </footer>
+
+</body>
+</html>
